@@ -78,13 +78,16 @@ Decision Twin AI implements the 8-stage **Decision Twin Intelligence Protocol (D
 - **Node.js 20+** (Node.js 22 recommended)
 - **npm 10+**
 
-### 1. Clone the repository & install dependencies
+### 1. Clone, install & start locally
 
 ```bash
-git clone <your-github-repo-url>
-cd decision-twin-ai
+git clone https://github.com/vigneshwari099/decision-twin.git
+cd decision-twin
 npm install
+npm run dev
 ```
+
+The Express + Vite server runs on **`http://localhost:3000`**.
 
 ### 2. Configure environment variables (optional for Offline Demo Mode)
 
@@ -103,22 +106,14 @@ APP_URL="http://localhost:3000"
 
 > **Note:** Never commit `.env` to version control (protected by `.gitignore`). No database credentials, Firebase config, or additional secrets are required. The application boots and runs fully in **Offline Demo Mode** even without `GEMINI_API_KEY`.
 
-### 3. Start in development mode
-
-```bash
-npm run dev
-```
-
-The Express + Vite server runs on **`http://localhost:3000`**.
-
-### 4. Type-check & build for production
+### 3. Type-check & build for production
 
 ```bash
 npm run lint
 npm run build
 ```
 
-### 5. Run the production server
+### 4. Run the production server
 
 ```bash
 npm start
@@ -126,7 +121,7 @@ npm start
 
 Open **`http://localhost:3000`** in your browser.
 
-### 6. Optional Docker startup
+### 5. Optional Docker startup
 
 ```bash
 docker build -t decision-twin-ai .
