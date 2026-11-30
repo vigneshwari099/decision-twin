@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg-main: #0D0E17;
+  --color-bg-secondary: #171925;
+  --color-surface-elevated: #202233;
+  --color-accent-primary: #9B87F5;
+  --color-accent-gold: #D6B77C;
+  --color-semantic-success: #45C9A5;
+  --color-semantic-warning: #F5BC62;
+  --color-semantic-danger: #F08080;
+  --color-text-primary: #F2F0F7;
+  --color-text-muted: #A0A3B5;
+  --color-border-subtle: #2E3043;
+}
+
+@layer base {
+  html {
+    background-color: #0D0E17;
+    color: #F2F0F7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Custom refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0D0E17;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2E3043;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3F425A;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom range input styling for Scenario Lab */
+input[type="range"].dt-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #2E3043;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"].dt-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #9B87F5;
+  border: 2px solid #0D0E17;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].dt-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #D6B77C;
+}
+
+input[type="range"].dt-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #9B87F5;
+  border: 2px solid #0D0E17;
+  cursor: pointer;
+}
+
+/* Clean Print Stylesheet for Decision Passport Export */
+@media print {
+  @page {
+    margin: 14mm;
+    size: A4 portrait;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-container {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+  }
+
+  .print-card {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-muted {
+    color: #4b5563 !important;
+  }
+
+  .print-heading {
+    color: #0f172a !important;
+  }
+
+  a {
+    color: #111827 !important;
+    text-decoration: none !important;
+  }
+}

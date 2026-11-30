@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build & runtime outputs
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.secret*
+secrets/
+
+# Logs & OS/editor artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
